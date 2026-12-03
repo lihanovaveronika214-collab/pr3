@@ -9,6 +9,20 @@ import '../styles/main.scss'
 
 const tabs = document.querySelectorAll('.tabs__btn')
 
+// Клик по вкладке: обводка переходит на неё, и вкладка подъезжает в видимую область
+tabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    tabs.forEach((item) => {
+      item.classList.remove('tabs__btn--active')
+      item.setAttribute('aria-selected', 'false')
+    })
+
+    tab.classList.add('tabs__btn--active')
+    tab.setAttribute('aria-selected', 'true')
+    tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+  })
+})
+
 const article = document.querySelector('.article')
 const more = document.querySelector('.article__more')
 
@@ -28,7 +42,6 @@ const closeMenuBtn = mobileMenu.querySelector('.mobile-menu__close')
 function setMenuOpen(isOpen) {
   mobileMenu.classList.toggle('active', isOpen)
   burgerBtn.setAttribute('aria-expanded', String(isOpen))
-  mobileMenu.setAttribute('aria-hidden', String(!isOpen))
   document.body.classList.toggle('menu-open', isOpen)
 }
 
@@ -38,10 +51,28 @@ burgerBtn.addEventListener('click', () => {
 
 closeMenuBtn.addEventListener('click', () => setMenuOpen(false))
 
-mobileMenu.addEventListener('click', (event) => {
-  if (event.target.closest('.mobile-menu__links a')) {
+// Клик по затемнённому фону (мимо меню) закрывает меню
+document.addEventListener('click', (event) => {
+  const isOutside = !mobileMenu.contains(event.target) && !burgerBtn.contains(event.target)
+
+  if (mobileMenu.classList.contains('active') && isOutside) {
     setMenuOpen(false)
   }
+})
+
+// Клик по пункту меню: полоска и серый цвет текста переезжают на него
+const menuLinks = mobileMenu.querySelectorAll('.mobile-menu__links a')
+
+menuLinks.forEach((link) => {
+  link.addEventListener('click', () => {
+    menuLinks.forEach((item) => {
+      item.classList.remove('is-active')
+      item.removeAttribute('aria-current')
+    })
+
+    link.classList.add('is-active')
+    link.setAttribute('aria-current', 'page')
+  })
 })
 
 const languageButtons = mobileMenu.querySelectorAll('.mobile-menu__languages button')
@@ -56,41 +87,62 @@ languageButtons.forEach((button) => {
   })
 })
 
+// Слайдеры (брендов, видов техники, цен).
+// Включаем только на мобильном и только по начальной ширине экрана, при ресайзе ничего не меняется
+const isMobile = window.matchMedia('(max-width: 767px)').matches
 
-let brandsSwiper = null
-
-function checkBrandsSlider() {
-  const isMobile = window.matchMedia('(max-width: 767px)').matches
-
-
-  if (isMobile && !brandsSwiper) {
-    brandsSwiper = new Swiper('.swiper', {
+if (isMobile) {
+  document.querySelectorAll('.section__slider').forEach((slider) => {
+    new Swiper(slider, {
       modules: [Pagination],
       slidesPerView: 'auto',
       spaceBetween: 16,
       observer: true,
       pagination: {
-        el: '.swiper-pagination',
+        el: slider.querySelector('.swiper-pagination'),
         clickable: true,
         type: 'bullets',
       },
     })
-  }
-
-  if (!isMobile && brandsSwiper) {
-    brandsSwiper.destroy(true, true)
-    brandsSwiper = null
-  }
+  })
 }
 
-checkBrandsSlider()
-window.addEventListener('resize', checkBrandsSlider)
+// Кнопки «Показать все» / «Скрыть» в каждой секции
+document.querySelectorAll('.section__more').forEach((button) => {
+  const section = button.closest('.section')
 
-const brands = document.querySelector('.brands')
-const brandsMore = document.querySelector('.brands__more')
+  button.addEventListener('click', () => {
+    const isOpen = section.classList.toggle('is-open')
+    button.setAttribute('aria-expanded', String(isOpen))
+    button.querySelector('span').textContent = isOpen ? 'Скрыть' : 'Показать все'
+  })
+})
 
-brandsMore.addEventListener('click', () => {
-  const isOpen = brands.classList.toggle('is-open')
-  brandsMore.setAttribute('aria-expanded', String(isOpen))
-  brandsMore.querySelector('span').textContent = isOpen ? 'Скрыть' : 'Показать все'
+// Модальные окна: «Заказать звонок» (трубка, кнопки «Заказать») и «Обратная связь» (сообщение)
+document.querySelectorAll('[data-modal-open]').forEach((button) => {
+  button.addEventListener('click', () => {
+    setMenuOpen(false)
+    document.getElementById(button.dataset.modalOpen).showModal()
+    document.body.classList.add('modal-open')
+  })
+})
+
+document.querySelectorAll('.modal').forEach((modal) => {
+  modal.querySelector('.modal__close').addEventListener('click', () => modal.close())
+
+  // клик по затемнённому фону вокруг окна
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) {
+      modal.close()
+    }
+  })
+
+  // срабатывает при любом закрытии: крестик, фон, клавиша Esc, отправка формы
+  modal.addEventListener('close', () => document.body.classList.remove('modal-open'))
+
+  modal.querySelector('.modal__form').addEventListener('submit', (event) => {
+    event.preventDefault()
+    event.target.reset()
+    modal.close()
+  })
 })

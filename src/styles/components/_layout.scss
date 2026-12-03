@@ -1,0 +1,44 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+// Каркас страницы: центрируем на больших экранах, а от 1440px ставим меню колонкой слева.
+// Меню в HTML одно — меняется только его позиционирование.
+.layout {
+  max-width: 1440px;
+  margin: 0 auto;
+
+  @include wide {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    background: $color-bg-gray;
+  }
+
+  &__menu {
+    @include wide {
+      grid-column: 1;
+      grid-row: 1 / 4;
+    }
+  }
+
+  &__header {
+    @include wide {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+
+  &__main {
+    @include wide {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  }
+
+  &__footer {
+    @include wide {
+      grid-column: 2;
+      grid-row: 3;
+    }
+  }
+}

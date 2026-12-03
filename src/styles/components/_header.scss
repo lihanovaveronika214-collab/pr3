@@ -49,6 +49,14 @@
     display: none;
   }
 
+  &__tool-text {
+    display: none;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: $color-text;
+  }
+
   @include tablet {
     &__brand,
     &__actions {
@@ -60,6 +68,37 @@
     }
 
     &__divider--actions {
+      display: block;
+    }
+  }
+
+  // от 1440px логотип и контакты живут в меню слева, а в шапке остаются две кнопки с подписями
+  @include wide {
+    position: relative;
+    height: 0;
+    background: transparent;
+    box-shadow: none;
+
+    &__brand,
+    &__contacts,
+    &__divider--actions {
+      display: none;
+    }
+
+    &__actions {
+      position: absolute;
+      top: 28px;
+      right: 32px;
+    }
+
+    &__tool {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: auto;
+    }
+
+    &__tool-text {
       display: block;
     }
   }

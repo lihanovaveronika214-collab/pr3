@@ -3,14 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Practica-3</title>
+    <title>Pr3</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
-    <header class="header">
+    <div class="layout">
+    <header class="header layout__header">
       <div class="container header__inner">
         <div class="header__brand">
           <button class="icon-button" type="button" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
@@ -24,12 +25,12 @@
 
         <div class="header__actions">
           <div class="header__contacts">
-            <a class="icon-button" href="tel:+79149999999" aria-label="Позвонить">
+            <button class="icon-button" type="button" data-modal-open="modal-call" aria-label="Заказать звонок">
               <img src="/src/assets/svg/call.svg" alt="" width="40" height="40" />
-            </a>
-            <a class="icon-button" href="#" aria-label="Написать сообщение">
+            </button>
+            <button class="icon-button" type="button" data-modal-open="modal-feedback" aria-label="Обратная связь">
               <img src="/src/assets/svg/chat.svg" alt="" width="40" height="40" />
-            </a>
+            </button>
             <a class="icon-button" href="#" aria-label="Профиль">
               <img src="/src/assets/svg/profile.svg" alt="" width="40" height="40" />
             </a>
@@ -38,10 +39,12 @@
           <span class="header__divider header__divider--actions" aria-hidden="true"></span>
 
           <div class="header__tools">
-            <a class="icon-button" href="#" aria-label="Ремонт и обслуживание">
+            <a class="icon-button header__tool" href="#" aria-label="Оставить заявку">
+              <span class="header__tool-text">Оставить заявку</span>
               <img src="/src/assets/svg/repair.svg" alt="" width="40" height="40" />
             </a>
-            <a class="icon-button" href="#" aria-label="Проверить статус">
+            <a class="icon-button header__tool" href="#" aria-label="Статус ремонта">
+              <span class="header__tool-text">Статус ремонта</span>
               <img src="/src/assets/svg/checkstatus.svg" alt="" width="40" height="40" />
             </a>
           </div>
@@ -49,7 +52,7 @@
       </div>
     </header>
 
-    <aside class="mobile-menu" id="mobile-menu" aria-label="Главное меню" aria-hidden="true">
+    <aside class="mobile-menu layout__menu" id="mobile-menu" aria-label="Главное меню">
       <div class="mobile-menu__header">
         <button class="mobile-menu__close" type="button" aria-label="Закрыть меню">
           <img src="/src/assets/svg/close.svg" alt="" />
@@ -77,12 +80,12 @@
 
       <div class="mobile-menu__footer" id="contacts">
         <div class="mobile-menu__contacts">
-          <a class="mobile-menu__contact" href="tel:+78008908900" aria-label="Позвонить">
+          <button class="mobile-menu__contact" type="button" data-modal-open="modal-call" aria-label="Заказать звонок">
             <img src="/src/assets/svg/call.svg" alt="" />
-          </a>
-          <a class="mobile-menu__contact" href="mailto:mail@cps.com" aria-label="Написать сообщение">
+          </button>
+          <button class="mobile-menu__contact" type="button" data-modal-open="modal-feedback" aria-label="Обратная связь">
             <img src="/src/assets/svg/chat.svg" alt="" />
-          </a>
+          </button>
           <a class="mobile-menu__contact" href="#profile" aria-label="Профиль">
             <img src="/src/assets/svg/profile.svg" alt="" />
           </a>
@@ -97,9 +100,9 @@
       </div>
     </aside>
 
-    <main>
+    <main class="layout__main">
       <section class="hero">
-        <div class="container">
+        <div class="container hero__inner">
           <h1 class="hero__title">Услуги и сервисы</h1>
 
           <div class="tabs" role="tablist">
@@ -140,15 +143,15 @@
         </div>
       </section>
 
-      <section class="brands">
-        <div class="brands__head">
-          <div class="container brands__inner">
-            <h2 class="brands__title">Ремонт техники различных брендов</h2>
+      <section class="section brands">
+        <div class="section__head">
+          <div class="container section__inner">
+            <h2 class="section__title">Ремонт техники различных брендов</h2>
           </div>
         </div>
 
-        <div class="container brands__inner brands__body">
-          <div class="swiper brands__slider">
+        <div class="container section__inner section__body">
+          <div class="swiper section__slider">
             <ul class="swiper-wrapper brands__list">
               <li class="swiper-slide brands__item">
                 <a class="brands__card" href="#">
@@ -220,8 +223,8 @@
             <div class="swiper-pagination"></div>
           </div>
 
-          <button class="brands__more" type="button" aria-expanded="false">
-            <svg class="brands__more-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
+          <button class="section__more" type="button" aria-expanded="false">
+            <svg class="section__more-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
               <path d="M3 4.5L9 9.5L15 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               <path d="M3 9.5L9 14.5L15 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -229,7 +232,259 @@
           </button>
         </div>
       </section>
+
+      <section class="section devices">
+        <div class="section__head">
+          <div class="container section__inner">
+            <h2 class="section__title">Ремонт различных видов техники</h2>
+          </div>
+        </div>
+
+        <div class="container section__inner section__body">
+          <div class="swiper section__slider">
+            <ul class="swiper-wrapper devices__list">
+              <li class="swiper-slide devices__item">
+                <a class="devices__card" href="#">
+                  <span class="devices__name">Ремонт ноутбуков</span>
+                  <img class="devices__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
+                </a>
+              </li>
+              <li class="swiper-slide devices__item">
+                <a class="devices__card" href="#">
+                  <span class="devices__name">Ремонт планшетов</span>
+                  <img class="devices__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
+                </a>
+              </li>
+              <li class="swiper-slide devices__item">
+                <a class="devices__card" href="#">
+                  <span class="devices__name">Ремонт ПК</span>
+                  <img class="devices__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
+                </a>
+              </li>
+              <li class="swiper-slide devices__item">
+                <a class="devices__card" href="#">
+                  <span class="devices__name">Ремонт мониторов</span>
+                  <img class="devices__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
+                </a>
+              </li>
+              <li class="swiper-slide devices__item">
+                <a class="devices__card" href="#">
+                  <span class="devices__name">Ремонт смартфонов</span>
+                  <img class="devices__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
+                </a>
+              </li>
+              <li class="swiper-slide devices__item">
+                <a class="devices__card" href="#">
+                  <span class="devices__name">Ремонт принтеров</span>
+                  <img class="devices__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
+                </a>
+              </li>
+              <li class="swiper-slide devices__item">
+                <a class="devices__card" href="#">
+                  <span class="devices__name">Ремонт телевизоров</span>
+                  <img class="devices__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
+                </a>
+              </li>
+              <li class="swiper-slide devices__item">
+                <a class="devices__card" href="#">
+                  <span class="devices__name">Ремонт моноблоков</span>
+                  <img class="devices__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
+                </a>
+              </li>
+              <li class="swiper-slide devices__item">
+                <a class="devices__card" href="#">
+                  <span class="devices__name">Ремонт серверов</span>
+                  <img class="devices__arrow" src="/src/assets/svg/brands/arrow.svg" alt="" width="40" height="40" />
+                </a>
+              </li>
+            </ul>
+            <div class="swiper-pagination"></div>
+          </div>
+
+          <button class="section__more" type="button" aria-expanded="false">
+            <svg class="section__more-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false">
+              <path d="M3 4.5L9 9.5L15 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 9.5L9 14.5L15 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Показать все</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section prices">
+        <div class="section__head">
+          <div class="container section__inner">
+            <h2 class="section__title">Цены на услуги</h2>
+          </div>
+        </div>
+
+        <div class="container section__inner section__body">
+          <div class="prices__head" aria-hidden="true">
+            <span>Ремонтные услуги</span>
+            <span>Цена</span>
+            <span>Срок</span>
+          </div>
+
+          <div class="swiper section__slider prices__slider">
+            <ul class="swiper-wrapper prices__list">
+              <li class="swiper-slide prices__item">
+                <div class="prices__cell prices__cell--service">
+                  <span class="prices__label">Ремонтные услуги</span>
+                  <span class="prices__value">Диагностика</span>
+                </div>
+                <div class="prices__cell prices__cell--price">
+                  <span class="prices__label">Цена</span>
+                  <span class="prices__value">Бесплатно</span>
+                </div>
+                <div class="prices__cell prices__cell--term">
+                  <span class="prices__label">Срок</span>
+                  <span class="prices__value">30 мин</span>
+                </div>
+                <button class="prices__order" type="button" data-modal-open="modal-call">
+                  Заказать
+                  <svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true" focusable="false"><path d="M1.5 1.5L6 6L1.5 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
+              </li>
+              <li class="swiper-slide prices__item">
+                <div class="prices__cell prices__cell--service">
+                  <span class="prices__label">Ремонтные услуги</span>
+                  <span class="prices__value">Замена дисплея</span>
+                </div>
+                <div class="prices__cell prices__cell--price">
+                  <span class="prices__label">Цена</span>
+                  <span class="prices__value">1 000 ₽</span>
+                </div>
+                <div class="prices__cell prices__cell--term">
+                  <span class="prices__label">Срок</span>
+                  <span class="prices__value">30–120 мин</span>
+                </div>
+                <button class="prices__order" type="button" data-modal-open="modal-call">
+                  Заказать
+                  <svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true" focusable="false"><path d="M1.5 1.5L6 6L1.5 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
+              </li>
+              <li class="swiper-slide prices__item">
+                <div class="prices__cell prices__cell--service">
+                  <span class="prices__label">Ремонтные услуги</span>
+                  <span class="prices__value">Замена полифонического динамика</span>
+                </div>
+                <div class="prices__cell prices__cell--price">
+                  <span class="prices__label">Цена</span>
+                  <span class="prices__value">1 000 ₽</span>
+                </div>
+                <div class="prices__cell prices__cell--term">
+                  <span class="prices__label">Срок</span>
+                  <span class="prices__value">30–120 мин</span>
+                </div>
+                <button class="prices__order" type="button" data-modal-open="modal-call">
+                  Заказать
+                  <svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true" focusable="false"><path d="M1.5 1.5L6 6L1.5 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
+              </li>
+              <li class="swiper-slide prices__item">
+                <div class="prices__cell prices__cell--service">
+                  <span class="prices__label">Ремонтные услуги</span>
+                  <span class="prices__value">Тестирование с выдачей технического заключения</span>
+                </div>
+                <div class="prices__cell prices__cell--price">
+                  <span class="prices__label">Цена</span>
+                  <span class="prices__value">1 000 ₽</span>
+                </div>
+                <div class="prices__cell prices__cell--term">
+                  <span class="prices__label">Срок</span>
+                  <span class="prices__value">30–120 мин</span>
+                </div>
+                <button class="prices__order" type="button" data-modal-open="modal-call">
+                  Заказать
+                  <svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true" focusable="false"><path d="M1.5 1.5L6 6L1.5 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
+              </li>
+              <li class="swiper-slide prices__item">
+                <div class="prices__cell prices__cell--service">
+                  <span class="prices__label">Ремонтные услуги</span>
+                  <span class="prices__value">Замена программного обеспечения</span>
+                </div>
+                <div class="prices__cell prices__cell--price">
+                  <span class="prices__label">Цена</span>
+                  <span class="prices__value">1 000 ₽</span>
+                </div>
+                <div class="prices__cell prices__cell--term">
+                  <span class="prices__label">Срок</span>
+                  <span class="prices__value">30–120 мин</span>
+                </div>
+                <button class="prices__order" type="button" data-modal-open="modal-call">
+                  Заказать
+                  <svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true" focusable="false"><path d="M1.5 1.5L6 6L1.5 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
+              </li>
+            </ul>
+            <div class="swiper-pagination"></div>
+          </div>
+
+          <p class="prices__note">
+            Все цены указаны с учетом НДС. Стоимость ремонта указана на единичную услугу.
+            Для получения коммерческого предложения на постоянное обслуживание, оставьте заявку.
+          </p>
+          <a class="prices__link" href="#">
+            Получить коммерческое предложение
+            <svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true" focusable="false"><path d="M1.5 1.5L6 6L1.5 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </a>
+        </div>
+      </section>
     </main>
+
+    <footer class="footer layout__footer">
+      <div class="container footer__inner">
+        <p class="footer__copy">© 2018 CPS<br />Разработано командой Apesong</p>
+        <a class="footer__link" href="#">Политика конфиденциальности</a>
+        <p class="footer__note">Информация, размещенная на данной странице, не является публичной офертой</p>
+      </div>
+    </footer>
+    </div>
+
+
+    <dialog class="modal" id="modal-call" aria-labelledby="modal-call-title">
+      <button class="modal__close" type="button" aria-label="Закрыть">
+        <img src="/src/assets/svg/close.svg" alt="" width="40" height="40" />
+      </button>
+      <div class="modal__inner">
+        <h2 class="modal__title" id="modal-call-title">Заказать звонок</h2>
+        <form class="modal__form">
+          <input class="modal__field" type="tel" name="phone" placeholder="Телефон" aria-label="Телефон" required />
+          <p class="modal__agree">
+            Нажимая “отправить”, вы даете согласие на <a href="#">обработку персональных данных</a>
+            и соглашаетесь с нашей <a href="#">политикой конфиденциальности</a>
+          </p>
+          <button class="modal__submit" type="submit">
+            Отправить
+            <svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true" focusable="false"><path d="M1.5 1.5L6 6L1.5 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="modal-feedback" aria-labelledby="modal-feedback-title">
+      <button class="modal__close" type="button" aria-label="Закрыть">
+        <img src="/src/assets/svg/close.svg" alt="" width="40" height="40" />
+      </button>
+      <div class="modal__inner">
+        <h2 class="modal__title" id="modal-feedback-title">Обратная связь</h2>
+        <form class="modal__form">
+          <input class="modal__field" type="text" name="name" placeholder="Имя" aria-label="Имя" required />
+          <input class="modal__field" type="tel" name="phone" placeholder="Телефон" aria-label="Телефон" required />
+          <input class="modal__field" type="email" name="email" placeholder="Электронная почта" aria-label="Электронная почта" />
+          <textarea class="modal__field modal__field--textarea" name="message" placeholder="Сообщение" aria-label="Сообщение"></textarea>
+          <p class="modal__agree">
+            Нажимая “отправить”, вы даете согласие на <a href="#">обработку персональных данных</a>
+            и соглашаетесь с нашей <a href="#">политикой конфиденциальности</a>
+          </p>
+          <button class="modal__submit" type="submit">
+            Отправить
+            <svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true" focusable="false"><path d="M1.5 1.5L6 6L1.5 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </form>
+      </div>
+    </dialog>
 
     <script type="module" src="/src/js/main.js"></script>
   </body>

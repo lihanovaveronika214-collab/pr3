@@ -1,10 +1,25 @@
 @use "../variables" as *;
+@use "../mixins" as *;
 
 .tabs {
   display: flex;
   gap: 12px;
   width: 100%;
   padding-bottom: 8px;
+
+  // если вкладки не помещаются — скроллятся внутри блока, а страница не растягивается
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  // на десктопе вкладки переносятся на вторую строку
+  @include desktop {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
 
   &__btn {
     flex-shrink: 0;
@@ -14,6 +29,7 @@
     background: transparent;
     font-family: inherit;
     font-size: 1rem;
+    white-space: nowrap;
     color: $color-muted;
     cursor: pointer;
 

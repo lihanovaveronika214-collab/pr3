@@ -17,3 +17,23 @@
     @content;
   }
 }
+
+// от 1440px: меню становится постоянной колонкой слева
+@mixin wide {
+  @media (min-width: $breakpoint-wide) {
+    @content;
+  }
+}
+
+// боковые отступы страницы: 16px -> 24px -> 32px (16px даёт .container)
+@mixin gutter {
+  @include tablet {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+
+  @include desktop {
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+}

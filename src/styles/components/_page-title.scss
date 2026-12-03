@@ -4,6 +4,10 @@
 .hero {
   padding: 28px 0 48px;
 
+  &__inner {
+    @include gutter;
+  }
+
   &__title {
     position: relative;
     margin: 0 0 24px;
@@ -15,7 +19,7 @@
       content: "";
       position: absolute;
       top: 0;
-      left: -17px;
+      left: -16px;
       width: 4px;
       height: 40px;
       border-radius: 0 16px 16px 0;
@@ -24,6 +28,16 @@
 
     @include tablet {
       font-size: 1.875rem;
+
+      &::before {
+        left: -24px;
+      }
+    }
+
+    @include desktop {
+      &::before {
+        left: -32px;
+      }
     }
   }
 }

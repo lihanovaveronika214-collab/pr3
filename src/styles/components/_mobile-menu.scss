@@ -167,6 +167,22 @@
     }
   }
 
+  // от 1440px меню — обычная колонка в раскладке страницы, а не выезжающая панель
+  @include wide {
+    position: static;
+    z-index: auto;
+    width: auto;
+    height: auto;
+    box-shadow: none;
+    transform: none;
+    visibility: visible;
+    transition: none;
+
+    &__close {
+      display: none;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
@@ -174,4 +190,24 @@
 
 body.menu-open {
   overflow: hidden;
+
+  // светлая «завеса» поверх страницы, пока меню открыто
+  &::after {
+    content: "";
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.85);
+  }
+}
+
+// на широком экране меню всегда на виду, завеса и блокировка прокрутки не нужны
+@include wide {
+  body.menu-open {
+    overflow: visible;
+
+    &::after {
+      display: none;
+    }
+  }
 }
