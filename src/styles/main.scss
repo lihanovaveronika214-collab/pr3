@@ -1,18 +1,10 @@
-@use "variables" as *;
-@use "components/header" as *;
-@use "components/page-title" as *;
-@use "components/mobile-menu" as *;
+@use "base";
 
-* {
-  box-sizing: border-box;
-}
-
-body {
-  background: $color-bg-gray;
-}
-
-.container {
-  max-width: $container-width;
-  padding: 0 $container-padding;
-  margin: 0 auto;
-}
+@use "components/icon-button";
+@use "components/header";
+@use "components/mobile-menu";
+@use "components/page-title";
+@use "components/tabs";
+@use "components/article";
+@use "components/footer-title";
+@use "components/slidebar";

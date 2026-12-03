@@ -1,0 +1,30 @@
+@use "../variables" as *;
+
+.tabs {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding-bottom: 8px;
+
+  &__btn {
+    flex-shrink: 0;
+    padding: 10px 20px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 1rem;
+    color: $color-muted;
+    cursor: pointer;
+
+    &:hover {
+      color: $color-text;
+    }
+
+    &--active {
+      border-color: $color-accent;
+      background-color: $color-bg;
+      color: $color-text;
+    }
+  }
+}

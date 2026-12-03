@@ -1,0 +1,170 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.brands {
+  background: $color-bg-light;
+
+  // --- Заголовок на градиентной полосе ---
+  &__head {
+    padding: 14px 0;
+    border-top: 2px solid rgba(62, 230, 200, 0.15);
+    background: linear-gradient(90deg, $color-bg-light, $color-bg);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: $color-title;
+  }
+
+  // Доп. отступы по бокам: 16px (контейнер) -> 24px -> 32px
+  &__inner {
+    @include tablet {
+      padding-right: 24px;
+      padding-left: 24px;
+    }
+
+    @include desktop {
+      padding-right: 32px;
+      padding-left: 32px;
+    }
+  }
+
+  &__body {
+    padding-top: 16px;
+    padding-bottom: 32px;
+
+    @include tablet {
+      padding-top: 24px;
+    }
+  }
+
+  // --- Слайдер (мобильная версия) ---
+  &__slider {
+    // растягиваем слайдер до краёв экрана, чтобы второй слайд был виден обрезанным
+    margin: 0 -16px;
+    padding: 0 16px 36px;
+
+    // настройки точек пагинации Swiper
+    --swiper-pagination-bullet-size: 12px;
+    --swiper-pagination-bullet-horizontal-gap: 6px;
+    --swiper-pagination-bullet-inactive-color: #{$color-dot};
+    --swiper-pagination-bullet-inactive-opacity: 1;
+    --swiper-pagination-color: #{$color-dot-active};
+
+    @include tablet {
+      margin: 0;
+      padding: 0;
+
+      // на планшете и десктопе слайдера нет, точки не нужны
+      .swiper-pagination {
+        display: none;
+      }
+    }
+  }
+
+  // --- Список брендов ---
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    // на планшете и десктопе вместо слайдера — сетка
+    @include tablet {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px 24px;
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px 32px;
+    }
+  }
+
+  &__item {
+    width: 240px;
+    height: auto;
+
+    // 10-й и 11-й бренд видны только на десктопе
+    &:nth-child(n + 10) {
+      display: none;
+    }
+
+    @include tablet {
+      width: auto;
+    }
+  }
+
+  &__card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    padding: 0 16px;
+    border: 1px solid $color-line;
+    border-radius: 8px;
+    background: $color-bg;
+  }
+
+  &__arrow {
+    display: block;
+    flex: none;
+    width: 40px;
+    height: 40px;
+  }
+
+  // --- Сколько брендов показывать, пока список свёрнут ---
+  // планшет: 6 штук
+  @include tablet-only {
+    &:not(.is-open) &__item:nth-child(n + 7) {
+      display: none;
+    }
+  }
+
+  // десктоп: 8 штук, а после «Показать все» — все 11
+  @include desktop {
+    &__item:nth-child(n + 10) {
+      display: block;
+    }
+
+    &:not(.is-open) &__item:nth-child(n + 9) {
+      display: none;
+    }
+  }
+
+  // --- Кнопка «Показать все» / «Скрыть» (на мобильном её нет) ---
+  &__more {
+    display: none;
+    align-items: center;
+    gap: 14px;
+    margin-top: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 20px;
+    color: $color-text;
+    cursor: pointer;
+
+    @include tablet {
+      display: flex;
+    }
+  }
+
+  &__more-icon {
+    display: block;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: $color-accent;
+  }
+
+  &.is-open &__more-icon {
+    transform: rotate(180deg);
+  }
+}

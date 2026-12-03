@@ -1,10 +1,19 @@
-$color-accent: #4df0d2;
-$color-text: #1c1c1c;
+$color-accent: #3ee6c8;
+$color-text: #222222;
+$color-muted: #7e7e7e;
 $color-bg: #ffffff;
-$color-bg-gray: #f4f4f4;
+$color-bg-gray: #f3f4f6;
+$color-line: #e4e6ea;
+$color-bg-light: #f8f8f8;
+$color-title: #7e7e82;
+$color-dot: #dddddd;
+$color-dot-active: #b5b6bc;
+
+$font-main: "Roboto", Arial, sans-serif;
 
 $container-width: 1200px;
 $container-padding: 16px;
 
 $breakpoint-tablet: 768px;
-$breakpoint-modile: 320px;
+$breakpoint-desktop: 1120px;
+$breakpoint-mobile: 320px;
