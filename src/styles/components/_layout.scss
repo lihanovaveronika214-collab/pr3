@@ -1,0 +1,45 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.layout {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: $color-bg-light;
+
+  @include wide {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    background: linear-gradient(90deg, $color-bg 320px, $color-bg-light 320px);
+  }
+
+  &__menu {
+    @include wide {
+      grid-column: 1;
+      grid-row: 1 / 4;
+    }
+  }
+
+  &__header {
+    @include wide {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+
+  &__main {
+    @include wide {
+      grid-column: 2;
+      grid-row: 2;
+    }
+  }
+
+  &__footer {
+    @include wide {
+      grid-column: 2;
+      grid-row: 3;
+    }
+  }
+}

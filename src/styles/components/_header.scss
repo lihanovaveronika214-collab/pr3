@@ -1,0 +1,115 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.header {
+  height: 84px;
+  background: $color-bg;
+  box-shadow: 0 2px 0 rgba(62, 230, 200, 0.15);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+  }
+
+  &__brand,
+  &__actions,
+  &__contacts,
+  &__tools {
+    display: flex;
+    align-items: center;
+  }
+
+  &__brand,
+  &__actions {
+    gap: 16px;
+  }
+
+  &__contacts,
+  &__tools {
+    gap: 16px;
+  }
+
+  &__logo,
+  &__logo img {
+    display: block;
+    width: 90px;
+    height: 90px;
+  }
+
+  &__divider {
+    display: block;
+    flex: none;
+    width: 2px;
+    height: 32px;
+    background: $color-line;
+  }
+
+ 
+  &__brand &__divider {
+    display: none;
+  }
+
+  &__contacts {
+    display: none;
+  }
+
+  &__tool-text {
+    display: none;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: $color-text;
+  }
+
+  @include tablet {
+    &__brand,
+    &__actions {
+      gap: 20px;
+    }
+
+    &__contacts {
+      display: flex;
+    }
+
+    &__brand &__divider {
+      display: block;
+    }
+  }
+
+ 
+  @include wide {
+    position: relative;
+    height: 0;
+    background: transparent;
+    box-shadow: none;
+
+    &__brand,
+    &__contacts,
+    &__divider--actions {
+      display: none;
+    }
+
+    &__actions {
+      position: absolute;
+      top: 28px;
+      right: 32px;
+    }
+
+    &__tool {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: auto;
+    }
+
+    &__tool {
+      text-decoration: none;
+    }
+
+    &__tool-text {
+      display: block;
+    }
+  }
+}

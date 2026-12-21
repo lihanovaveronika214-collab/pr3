@@ -1,0 +1,146 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.prices {
+  --prices-columns: minmax(0, 1fr) 100px 110px 130px;
+
+  @include desktop {
+    --prices-columns: minmax(0, 1fr) 220px 200px 130px;
+  }
+
+  &__head {
+    display: none;
+    grid-template-columns: var(--prices-columns);
+    gap: 16px;
+    padding: 0 20px 12px;
+    font-size: 14px;
+    color: $color-footer;
+
+    @include tablet {
+      display: grid;
+    }
+  }
+
+
+  &__slider {
+    @include tablet {
+      padding: 0 20px;
+      border-radius: 8px;
+      background: $color-bg;
+    }
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+
+    @include tablet {
+      display: block;
+    }
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px 8px;
+    width: 260px;
+    height: auto;
+    padding: 16px;
+    border-radius: 8px;
+    background: $color-bg;
+
+    @include tablet {
+      grid-template-columns: var(--prices-columns);
+      align-items: center;
+      gap: 16px;
+      width: auto;
+      padding: 14px 0;
+      border-radius: 0;
+      border-bottom: 1px solid $color-bg-gray;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+    }
+  }
+
+  &__cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    &--service,
+    &--price {
+      grid-column: 1 / -1;
+
+      @include tablet {
+        grid-column: auto;
+      }
+    }
+  }
+
+  &__label {
+    font-size: 14px;
+    color: $color-footer;
+
+    @include tablet {
+      display: none;
+    }
+  }
+
+  &__value {
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  &__order {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    justify-self: end;
+    align-self: end;
+    height: 36px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 18px;
+    background: $color-pink;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    color: $color-bg;
+    cursor: pointer;
+
+    @include tablet {
+      align-self: center;
+    }
+  }
+
+  &__note {
+    max-width: 480px;
+    margin: 24px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: $color-text;
+    text-decoration: none;
+
+    svg {
+      flex: none;
+      color: $color-pink;
+    }
+  }
+}

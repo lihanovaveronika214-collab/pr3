@@ -1,0 +1,34 @@
+@use "variables" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: $color-bg-page;
+  font-family: $font-main;
+  color: $color-text;
+}
+
+img {
+  max-width: 100%;
+}
+
+.container {
+  max-width: $container-width;
+  padding: 0 $container-padding;
+  margin: 0 auto;
+}
+
+.page {
+  &--modal-open {
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,151 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.modal {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: $color-bg;
+  color: $color-text;
+  overflow: visible;
+
+  @include tablet {
+    width: 440px;
+  }
+
+  &::backdrop {
+    background: rgba(255, 255, 255, 0.85);
+  }
+
+  &__inner {
+    --modal-gutter: 16px;
+
+    height: 100%;
+    padding: 100px var(--modal-gutter) 32px;
+    overflow-y: auto;
+
+    @include tablet {
+      --modal-gutter: 32px;
+
+      padding-top: 30px;
+    }
+  }
+
+  &__close {
+    position: absolute;
+    z-index: 1;
+    top: 24px;
+    left: 16px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+
+    @include tablet {
+      top: 30px;
+      left: -76px;
+    }
+  }
+
+  &__title {
+    position: relative;
+    margin: 0 0 24px;
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: 40px;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: calc(-1 * var(--modal-gutter));
+      width: 4px;
+      height: 40px;
+      border-radius: 0 16px 16px 0;
+      background-color: $color-accent;
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__field {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid $color-line;
+    border-radius: 8px;
+    background: $color-bg;
+    font-family: inherit;
+    font-size: 14px;
+    color: $color-text;
+
+    &::placeholder {
+      color: $color-footer;
+    }
+
+    &:focus {
+      border-color: $color-accent;
+      outline: none;
+    }
+
+    &--textarea {
+      height: 120px;
+      padding-top: 14px;
+      resize: none;
+    }
+  }
+
+  &__agree {
+    margin: 4px 0 0;
+    font-size: 12px;
+    line-height: 1.4;
+
+    a {
+      color: $color-pink;
+      text-decoration: none;
+    }
+  }
+
+  &__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    align-self: flex-end;
+    height: 36px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 18px;
+    background: $color-pink;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    color: $color-bg;
+    cursor: pointer;
+  }
+}
+
+body.modal-open {
+  overflow: hidden;
+}

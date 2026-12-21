@@ -1,0 +1,49 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.footer {
+  border-top: 2px solid rgba(62, 230, 200, 0.15);
+  background: $color-bg-light;
+  font-size: 14px;
+  line-height: 1.4;
+  color: $color-footer;
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    text-align: center;
+
+    @include gutter;
+
+    @include tablet {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: start;
+      gap: 24px;
+      text-align: left;
+    }
+  }
+
+  &__copy,
+  &__note {
+    margin: 0;
+  }
+
+  &__link {
+    color: inherit;
+    text-decoration: none;
+
+    @include tablet {
+      text-align: center;
+    }
+  }
+
+  &__note {
+    @include tablet {
+      text-align: right;
+    }
+  }
+}

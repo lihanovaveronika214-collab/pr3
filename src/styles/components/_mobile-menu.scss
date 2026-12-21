@@ -1,0 +1,213 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+
+.mobile-menu {
+  position: fixed;
+  z-index: 21;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  padding: clamp(16px, 2.1vh, 32px) 32px clamp(24px, 3.2vh, 50px);
+  overflow: hidden;
+  background: $color-bg;
+  transform: translateX(-105%);
+  visibility: hidden;
+  transition: transform 220ms ease, visibility 220ms ease;
+
+  &--open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: clamp(48px, 5.2vh, 80px);
+    margin-bottom: clamp(20px, 2vh, 31px);
+  }
+
+  &__close,
+  &__search,
+  &__contact {
+    display: block;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__logo,
+  &__logo img {
+    display: block;
+    width: clamp(110px, 9.7vh, 150px);
+    height: clamp(58px, 5.2vh, 80px);
+    object-fit: contain;
+  }
+
+  &__nav {
+    margin: 0 -32px;
+  }
+
+  &__links {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(44px, 5.48vh, 85px);
+    padding: 8px 32px;
+    color: $color-text;
+    font-size: clamp(16px, 1.55vh, 24px);
+    line-height: 1.25;
+    text-decoration: none;
+
+    &--active {
+      color: $color-muted;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 4px;
+        height: clamp(28px, 3.1vh, 48px);
+        border-radius: 0 4px 4px 0;
+        background: $color-accent;
+        transform: translateY(-50%);
+      }
+    }
+  }
+
+  &__footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: auto;
+    padding-top: clamp(16px, 2.6vh, 40px);
+  }
+
+  &__contacts {
+    display: flex;
+    gap: clamp(16px, 1.55vh, 24px);
+    margin-bottom: clamp(14px, 1.9vh, 30px);
+  }
+
+  &__email,
+  &__phone {
+    color: $color-text;
+    text-decoration: none;
+  }
+
+  &__email {
+    margin-bottom: clamp(14px, 1.7vh, 26px);
+    font-size: clamp(16px, 1.5vh, 23px);
+  }
+
+  &__phone {
+    margin-bottom: clamp(24px, 3.8vh, 58px);
+    font-size: clamp(24px, 2.4vh, 36px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  &__languages {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__lang {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: $color-text;
+    font-family: inherit;
+    font-size: clamp(16px, 1.5vh, 23px);
+    cursor: pointer;
+
+    &--active {
+      color: $color-muted;
+    }
+  }
+
+  @include tablet {
+    width: 320px;
+    padding-right: 24px;
+    padding-left: 24px;
+    box-shadow: 16px 0 32px rgba(0, 0, 0, 0.08);
+
+    &__nav {
+      margin: 0 -24px;
+    }
+
+    &__link {
+      padding-right: 24px;
+      padding-left: 24px;
+    }
+  }
+
+  @include wide {
+    position: sticky;
+    z-index: auto;
+    top: 0;
+    align-self: start;
+    width: auto;
+    height: 100vh;
+    height: 100dvh;
+    box-shadow: none;
+    transform: none;
+    visibility: visible;
+    transition: none;
+
+    &__close {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.page--menu-open {
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.85);
+  }
+}
+
+@include wide {
+  .page--menu-open {
+    overflow: visible;
+
+    &::after {
+      display: none;
+    }
+  }
+}

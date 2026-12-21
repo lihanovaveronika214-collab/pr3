@@ -1,0 +1,77 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+
+.devices {
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include tablet {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px 24px;
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px 32px;
+    }
+  }
+
+  &__item {
+    width: 240px;
+    height: auto;
+
+    @include tablet {
+      width: auto;
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 158px;
+    padding: 20px 24px 16px;
+    border: 1px solid $color-line;
+    border-radius: 8px;
+    background: $color-bg;
+    color: $color-text;
+    text-decoration: none;
+
+    @include tablet {
+      height: 120px;
+    }
+
+    @include desktop {
+      height: 148px;
+    }
+  }
+
+  &__name {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  &__arrow {
+    display: block;
+    align-self: flex-end;
+    flex: none;
+    width: 40px;
+    height: 40px;
+  }
+
+  @include tablet-only {
+    &:not(.section--open) &__item:nth-child(n + 4) {
+      display: none;
+    }
+  }
+
+  @include desktop {
+    &:not(.section--open) &__item:nth-child(n + 5) {
+      display: none;
+    }
+  }
+}
